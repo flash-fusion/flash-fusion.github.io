@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs - Kausar Patherya, Ashutosh Dhekne, Francisco Romero">
+  <meta name="description" content="Flash-Fusion is an agentic framework for natural-language queries over tabular IoT data. It builds typed operator plans, validates them before execution, and reuses them through a plan cache.">
+  <meta name="keywords" content="Large Language Models, AI Agents, Natural Language Querying, Sensor Data Analytics, Internet of Things, Heterogeneous Edge Devices, Wearable Sensing">
+  <meta name="author" content="Kausar Patherya, Ashutosh Dhekne, Francisco Romero">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <link rel="canonical" href="https://flash-fusion.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Flash-Fusion">
+  <meta property="og:title" content="Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs">
+  <meta property="og:description" content="Flash-Fusion is an agentic framework for natural-language queries over tabular IoT data. It builds typed operator plans, validates them before execution, and reuses them through a plan cache.">
+  <meta property="og:url" content="https://flash-fusion.github.io/">
+  <meta property="og:image" content="https://flash-fusion.github.io/static/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flash-Fusion workflow: scope check, cache lookup, planning, validation and execution">
+  <meta property="article:author" content="Kausar Patherya">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Natural Language Querying">
+  <meta property="article:tag" content="Sensor Data Analytics">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs">
+  <meta name="twitter:description" content="Flash-Fusion is an agentic framework for natural-language queries over tabular IoT data. It builds typed operator plans, validates them before execution, and reuses them through a plan cache.">
+  <meta name="twitter:image" content="https://flash-fusion.github.io/static/images/social-preview.png">
+  <meta name="twitter:image:alt" content="Flash-Fusion workflow: scope check, cache lookup, planning, validation and execution">
+
+  <!-- Citation metadata -->
+  <meta name="citation_title" content="Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs">
+  <meta name="citation_author" content="Patherya, Kausar">
+  <meta name="citation_author" content="Dhekne, Ashutosh">
+  <meta name="citation_author" content="Romero, Francisco">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2511.11885">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2511.11885v2">
+
+  <meta name="theme-color" content="#2f8f57">
+
+  <title>Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs</title>
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Scripts -->
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs",
+    "description": "Flash-Fusion is an agentic framework for natural-language queries over tabular IoT data. It builds typed operator plans, validates them before execution, and reuses them through a plan cache.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Kausar Patherya",
+        "url": "https://kausarpatherya.com",
+        "affiliation": { "@type": "Organization", "name": "Georgia Institute of Technology" }
+      },
+      {
+        "@type": "Person",
+        "name": "Ashutosh Dhekne",
+        "affiliation": { "@type": "Organization", "name": "Georgia Institute of Technology" }
+      },
+      {
+        "@type": "Person",
+        "name": "Francisco Romero",
+        "affiliation": { "@type": "Organization", "name": "Georgia Institute of Technology" }
+      }
+    ],
+    "url": "https://flash-fusion.github.io/",
+    "image": "https://flash-fusion.github.io/static/images/social-preview.png",
+    "keywords": ["Large Language Models", "AI Agents", "Natural Language Querying", "Sensor Data Analytics", "Internet of Things", "Heterogeneous Edge Devices", "Wearable Sensing"],
+    "sameAs": ["https://arxiv.org/abs/2511.11885v2", "https://github.com/kpatherya/flash-fusion"],
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- Title, authors, links -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://kausarpatherya.com" target="_blank" rel="noopener noreferrer">Kausar Patherya</a>,</span>
+              <span class="author-block">Ashutosh Dhekne,</span>
+              <span class="author-block">Francisco Romero</span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block publication-affiliation">Georgia Institute of Technology</span><br>
+              <span class="publication-venue">Under revision</span>
+            </div>
+
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2511.11885v2" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/kpatherya/flash-fusion" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://flash-fusion.vercel.app/" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-desktop"></i></span>
+                  <span>Demo</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview figure -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <figure class="overview-figure">
+        <a href="static/images/flash-fusion-workflow.png" target="_blank" rel="noopener" aria-label="Open the workflow figure at full size">
+          <img src="static/images/flash-fusion-workflow.png" width="2400" height="664" alt="Flash-Fusion workflow. Edge telemetry becomes a table with a schema profile and an operator vocabulary. A new query passes a scope check or is rejected with a reason. A cache lookup either hits, and a small LLM binds parameters, or misses, and the operators are pruned before the full planner runs. Both paths go to plan validation, which sends malformed plans back for revision, then the query is executed and valid new plans are admitted to the cache.">
+        </a>
+        <figcaption>
+          <strong>Flash-Fusion workflow.</strong>
+          Each query is scope-checked, then reuses a cached plan or gets a new one. Every plan is validated before it runs.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Pervasive sensor deployments have generated significant interest in IoT data analysis across fields such as healthcare, transportation and urban planning.
+              At the same time, the rise of Large Language Models (LLMs) offer a new tool for exploring IoT data through their expressive, natural language interface.
+              Unfortunately, natural language querying of IoT sensor streams is impractical today: raw telemetry exhausts LLM context windows in fractions of a second at scale, incurs prohibitive per-token costs, and produces hallucinated responses.
+              Existing systems work around these limits with lossy text summarization or unconstrained code synthesis, producing expensive, unverified computations.
+              Multi-step queries compound this problem: logical errors in intermediate operations can derail the final answer.
+            </p>
+            <p>
+              We present Flash-Fusion, an agentic framework for natural-language querying of tabular IoT data.
+              Flash-Fusion identifies which available data fields and supported derivations can answer the user's query, constructs a plan using typed, domain-specific operators, and validates its structure and schema compatibility before executing.
+              Because constructing plans still requires costly LLM reasoning, Flash-Fusion caches validated operator sequences for reuse across compatible queries.
+              A smaller LLM adapts a cached plan's parameters to each query, cutting latency and cost.
+            </p>
+            <p>
+              We evaluate Flash-Fusion across human activity recognition, ECG monitoring, and vehicular telematics, covering direct lookups, multi-step reasoning, predictive tasks, and out-of-scope requests.
+              Flash-Fusion achieves 92.2% query accuracy versus 76.1% for ReAct, the strongest baseline, while completing queries 7&times; faster and consuming 5&times; fewer tokens.
+              Flash-Fusion enables users across disciplines to explore IoT data without manually constructing queries.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">How it works</h2>
+          <p class="section-lede">
+            The language model sees only a profile of the table. It picks typed operators, and Flash-Fusion runs them over the full data.
+          </p>
+          <ol class="pipeline-steps">
+            <li><strong>Prepare.</strong> Build a column profile and fix a vocabulary of 24 typed operators.</li>
+            <li><strong>Check scope.</strong> Reject a query, with a reason, if no field or operator can answer it.</li>
+            <li><strong>Reuse.</strong> On a cache hit, a smaller model fills in a stored plan's arguments.</li>
+            <li><strong>Plan.</strong> On a miss, prune the operators and let the full planner compose a new plan.</li>
+            <li><strong>Validate and run.</strong> Check every plan against the table, then execute predefined operators, never generated code.</li>
+          </ol>
+          <p class="section-lede read-more">The paper follows one query through every stage. <a href="https://arxiv.org/abs/2511.11885v2" target="_blank" rel="noopener noreferrer">Read the paper &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section hero is-light" id="results">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Results</h2>
+          <p class="section-lede">
+            180 queries over activity, ECG and bus telematics data, each run three times.
+          </p>
+
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat-value">92.2%</div>
+              <div class="stat-label">accuracy, vs. 76.1% for ReAct</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">3.30 s</div>
+              <div class="stat-label">mean latency, vs. 21.17 s for ReAct</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">$24.21</div>
+              <div class="stat-label">&times;&nbsp;10<sup>&minus;5</sup> per query, vs. $114.41 for ReAct</div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">System</th>
+                  <th scope="col">Accuracy (%)</th>
+                  <th scope="col">Latency (s)</th>
+                  <th scope="col">Cost ($ &times; 10<sup>&minus;5</sup>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-ours"><td>Flash-Fusion</td><td>92.22 &plusmn; 0.96</td><td>3.30 &plusmn; 0.28</td><td>24.21 &plusmn; 4.00</td></tr>
+                <tr><td>ReAct</td><td>76.11 &plusmn; 2.55</td><td>21.17 &plusmn; 0.22</td><td>114.41 &plusmn; 19.95</td></tr>
+                <tr><td>AutoIOT</td><td>40.28 &plusmn; 5.24</td><td>544.51 &plusmn; 65.32</td><td>1,708.50 &plusmn; 90.92</td></tr>
+                <tr><td>HARGPT</td><td>27.78 &plusmn; 2.78</td><td>165.08 &plusmn; 65.28</td><td>5,567.29 &plusmn; 172.02</td></tr>
+                <tr><td>LLMSense</td><td>25.69 &plusmn; 1.20</td><td>75.12 &plusmn; 0.78</td><td>8,330.76 &plusmn; 125.09</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="results-caption">Per-query comparison. All systems plan with Qwen3-Max.</p>
+
+          <ul class="results-notes">
+            <li>The plan cache finds 96.3% of reusable queries with no false reuse.</li>
+            <li>Without the cache, mean latency rises to 5.60 s and cost to $186.65 &times; 10<sup>&minus;5</sup> per query.</li>
+          </ul>
+          <p class="section-lede read-more">Results by query type, latency stage and grounding model are in the paper. <a href="https://arxiv.org/abs/2511.11885v2" target="_blank" rel="noopener noreferrer">Read the paper &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{patherya2026flashfusion,
+  title={Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs},
+  author={Kausar Patherya and Ashutosh Dhekne and Francisco Romero},
+  year={2026},
+  eprint={2511.11885},
+  archivePrefix={arXiv},
+  primaryClass={cs.DC},
+  url={https://arxiv.org/abs/2511.11885}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a> project page.
+              <br> This website is licensed under a <a rel="license noopener noreferrer" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
