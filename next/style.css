@@ -191,3 +191,13 @@ section { padding: 72px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi b { display: block; font-size: 32px; }
+.kpi span { color: var(--ink-2); font-size: 14px; }
+.scroll { overflow-x: auto; }
+.results { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 12px; }
+.results th, .results td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.results th { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+.results tr.ours td { font-weight: 700; background: var(--green-2); }
+@media (max-width: 860px) { .kpis { grid-template-columns: 1fr; } }

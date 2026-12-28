@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="draft-banner" role="note">Prototype for review. Results are placeholders until the re-runs are finished.</div>
+  <div class="draft-banner" role="note">Prototype for review.</div>
 
   <header class="hero">
     <div class="wrap hero-grid">
@@ -130,7 +130,7 @@
         <div>
           <h2 id="reuse-title">Similar questions reuse the plan</h2>
           <p>Planning is the slow, costly step. Flash-Fusion stores plans that worked. When a new question matches one, a smaller model only fills in the values, such as which column or threshold, and the plan is checked again before it runs.</p>
-          <p class="small muted">Measured savings will be added once the re-runs are done.</p>
+          <p class="small muted">In the paper, the plan store finds 96.3% of reusable queries with no false reuse. Without it, mean time per query rises from 3.30 s to 5.60 s.</p>
         </div>
         <div class="card quiz" id="quiz">
           <p class="card-kicker">Guess first</p>
@@ -193,10 +193,29 @@
 
     <section class="wrap" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
-      <div class="placeholder card">
-        <p><b>Being re-run.</b> Accuracy, time and cost against the baselines are being measured again with every run starting from an empty plan store and every method on the same model. They will appear here with the revised paper.</p>
-        <div class="ph-grid" aria-hidden="true"><div>Accuracy</div><div>Time per question</div><div>Cost per question</div></div>
+      <p class="section-lede">180 queries over activity, ECG and bus telematics data, each run three times. Figures from the paper.</p>
+      <div class="kpis">
+        <div class="card kpi"><b>92.2%</b><span>accuracy, vs. 76.1% for ReAct</span></div>
+        <div class="card kpi"><b>3.30 s</b><span>mean time per question, vs. 21.17 s for ReAct</span></div>
+        <div class="card kpi"><b>$0.00024</b><span>mean cost per question, vs. $0.00114 for ReAct</span></div>
       </div>
+      <div class="scroll">
+        <table class="results">
+          <thead><tr><th>System</th><th>Accuracy (%)</th><th>Time (s)</th><th>Cost ($ &times; 10<sup>&minus;5</sup>)</th></tr></thead>
+          <tbody>
+            <tr class="ours"><td>Flash-Fusion</td><td>92.22 &plusmn; 0.96</td><td>3.30 &plusmn; 0.28</td><td>24.21 &plusmn; 4.00</td></tr>
+            <tr><td>ReAct</td><td>76.11 &plusmn; 2.55</td><td>21.17 &plusmn; 0.22</td><td>114.41 &plusmn; 19.95</td></tr>
+            <tr><td>AutoIOT</td><td>40.28 &plusmn; 5.24</td><td>544.51 &plusmn; 65.32</td><td>1,708.50 &plusmn; 90.92</td></tr>
+            <tr><td>HARGPT</td><td>27.78 &plusmn; 2.78</td><td>165.08 &plusmn; 65.28</td><td>5,567.29 &plusmn; 172.02</td></tr>
+            <tr><td>LLMSense</td><td>25.69 &plusmn; 1.20</td><td>75.12 &plusmn; 0.78</td><td>8,330.76 &plusmn; 125.09</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="limits">
+        <li>The plan store finds 96.3% of reusable queries with no false reuse.</li>
+        <li>Without the plan store, mean time rises to 5.60 s and cost to $186.65 &times; 10<sup>&minus;5</sup> per query.</li>
+      </ul>
+      <p class="small muted">Results by query type, stage and grounding model are in the <a href="https://arxiv.org/abs/2511.11885v2">paper</a>.</p>
     </section>
 
     <section class="wrap" id="cite" aria-labelledby="cite-title">
