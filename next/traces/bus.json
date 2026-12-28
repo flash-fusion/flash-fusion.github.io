@@ -1,0 +1,49 @@
+{
+  "recorded": "2026-12-28",
+  "source": "Recorded from the Flash-Fusion demo on Vercel (bus data, 1,219-row copy, OpenRouter Auto). Plans and answers are copied from the demo's own output.",
+  "traces": {
+    "max": {
+      "question": "What is the maximum accel_variance observed in this dataset?",
+      "path": "planned",
+      "route": {"kept": ["AGGREGATE_COLUMN","AGGREGATE_GROUPS","COUNT_DISTINCT","COUNT_ROWS","FILTER_COMPARE","FILTER_EQ_AGGREGATE","FILTER_IN","FILTER_NOT_EMPTY","GROUP_AGGREGATE","PARALLEL_AGGREGATE","RANK_GROUPS","RANK_ROWS","SELECT_COLUMN"], "excluded": ["correlation","derive","partition_compare","predictive"]},
+      "plan": [{"op":"AGGREGATE_COLUMN","column":"accel_variance","aggregate":"max"}],
+      "result": 5.869,
+      "stage_s": {"profile":0.0075,"route":0.0002,"plan":2.7387,"check":0.0001,"run":0.0009}
+    },
+    "north_south": {
+      "question": "Is the northern half of the route (latitude above median) rougher than the southern half, based on average acceleration variance?",
+      "path": "planned",
+      "route": {"kept": ["AGGREGATE_COLUMN","AGGREGATE_PARTITIONS","COMPARE_PARTITIONS","COMPARE_VALUES","COUNT_DISTINCT","COUNT_ROWS","FILTER_COMPARE","FILTER_EQ_AGGREGATE","FILTER_IN","FILTER_NOT_EMPTY","SELECT_COLUMN","SPLIT_BY_THRESHOLD","SPLIT_BY_VALUES"], "excluded": ["correlation","derive","group_rank","parallel","predictive"]},
+      "plan": [
+        {"op":"SPLIT_BY_THRESHOLD","column":"latitude","comparator":"gt","threshold":"median","label":"above_median"},
+        {"op":"SPLIT_BY_THRESHOLD","column":"latitude","comparator":"lte","threshold":"median","label":"below_median"},
+        {"op":"AGGREGATE_PARTITIONS","partitions":["above_median","below_median"],"aggregate":"mean","column":"accel_variance"},
+        {"op":"COMPARE_PARTITIONS","mode":"difference"}
+      ],
+      "result": {"higher":"above_median","lower":"below_median","metric":"mean accel_variance","above_median":0.3703333333333333,"below_median":0.16309016393442624,"difference":0.20724316939890705},
+      "stage_s": {"profile":0.0075,"route":0.0003,"plan":3.9117,"check":0.0003,"run":0.0043}
+    },
+    "occupancy": {
+      "question": "How does passenger occupancy correlate with road roughness during this trip?",
+      "path": "rejected",
+      "route": {"kept": ["AGGREGATE_COLUMN","CORRELATE_COLUMNS","COUNT_DISTINCT","COUNT_ROWS","FILTER_COMPARE","FILTER_EQ_AGGREGATE","FILTER_IN","FILTER_NOT_EMPTY","SELECT_COLUMN"], "excluded": []},
+      "plan": [],
+      "reason": "Passenger occupancy is not measured in the schema; no column records passenger count or occupancy to correlate with road roughness."
+    },
+    "max_reworded": {
+      "question": "What is the highest acceleration variance recorded on this route?",
+      "path": "planned_after_cache_miss",
+      "note": "The hosted demo looks up stored plans by exact wording, so this rewording missed and was planned from scratch. It produced the same one-step plan.",
+      "plan": [{"op":"AGGREGATE_COLUMN","column":"accel_variance","aggregate":"max"}],
+      "result": 5.869
+    },
+    "max_cached": {
+      "question": "What is the maximum accel_variance observed in this dataset?",
+      "path": "reused",
+      "note": "A stored plan matched; a smaller model filled in its values, then the plan was checked and run.",
+      "plan": [{"op":"AGGREGATE_COLUMN","column":"accel_variance","aggregate":"max"}],
+      "result": 5.869,
+      "stage_s": {"lookup":0.0023,"fill":2.7531,"check":0.0005,"run":0.0004}
+    }
+  }
+}

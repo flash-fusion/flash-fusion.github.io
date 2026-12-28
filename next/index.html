@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash-Fusion: ask sensor data a question, get a plan you can read</title>
+  <meta name="claude:search" content="A research project page for Flash-Fusion, a system that answers plain-language questions about sensor data with short, readable plans. Readers pick a question about a bus route, see it on a map, and follow it through profiling, planning, checking and running, with the steps re-run in the browser. Similar to an interactive paper explainer or explorable explanation.">
+  <meta name="description" content="Flash-Fusion lets anyone ask questions of sensor data in plain language. A language model picks steps from a fixed set of sensor operations; Flash-Fusion checks the plan, runs it on the full data, and reuses it for similar questions.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="draft-banner" role="note">Prototype for review. Results are placeholders until the re-runs are finished.</div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Flash-Fusion</p>
+        <h1>Ask your sensor data a question.<br><span>Get a plan you can read.</span></h1>
+        <p class="lede">A language model picks steps from a small, fixed set of sensor operations. Flash-Fusion checks the plan, runs it on the full data, and reuses it when a similar question comes in.</p>
+        <p class="authors">
+          <a href="https://kausarpatherya.com">Kausar Patherya</a>,
+          <a href="https://faculty.cc.gatech.edu/~dhekne/">Ashutosh Dhekne</a>,
+          <a href="https://www.franciscoaromero.com/">Francisco Romero</a>
+          <span class="muted">· Georgia Institute of Technology</span>
+        </p>
+        <nav class="links" aria-label="Project links">
+          <a class="btn" href="https://arxiv.org/abs/2511.11885v2">Paper</a>
+          <a class="btn" href="https://github.com/kpatherya/flash-fusion">Code</a>
+          <a class="btn ghost" href="#try">Try it</a>
+        </nav>
+      </div>
+
+      <div class="ask card" id="ask" aria-labelledby="ask-title">
+        <p class="card-kicker" id="ask-title">One bus route in Atlanta, 1,219 readings</p>
+        <div class="map-wrap">
+          <svg id="map" class="map" viewBox="0 0 400 260" role="img" aria-label="Map of the bus route, coloured by how rough the ride was"></svg>
+          <div class="legend"><span>smooth</span><i class="ramp"></i><span>rough</span></div>
+        </div>
+        <div class="chips" role="group" aria-label="Questions to ask">
+          <button class="chip" data-trace="max">Where was the ride roughest?</button>
+          <button class="chip" data-trace="north_south">Is the north end rougher than the south?</button>
+          <button class="chip" data-trace="occupancy">How full was the bus?</button>
+        </div>
+        <div class="answer" id="hero-answer" aria-live="polite">
+          <p class="muted">Pick a question to see the answer and the plan behind it.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap story" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How one question becomes an answer</h2>
+      <p class="section-lede">Follow the question you picked above through each stage. Nothing here calls a model: the plans were recorded from the live demo, and the steps run again in your browser on the same data.</p>
+
+      <ol class="stages" id="stages">
+        <li data-stage="profile"><b>Profile</b><span>The model sees column names and ranges, not rows</span></li>
+        <li data-stage="route"><b>Narrow</b><span>Keep only the operations that could help</span></li>
+        <li data-stage="plan"><b>Plan</b><span>The model writes a short plan, or says no</span></li>
+        <li data-stage="check"><b>Check</b><span>The plan must fit the table</span></li>
+        <li data-stage="run"><b>Run</b><span>Fixed operations run on every row</span></li>
+      </ol>
+
+      <article class="step" id="step-profile">
+        <div class="step-text">
+          <p class="step-num">1</p>
+          <h3>The model never reads your rows</h3>
+          <p>Sending 1,219 readings to a model is slow and costly, and it grows with every minute of data. Flash-Fusion sends a short profile instead: each column's name, type and range.</p>
+          <p class="small muted">What the model receives for this table is shown on the right. The rows stay on the machine that runs the plan.</p>
+        </div>
+        <div class="step-figure card">
+          <div class="compare-bar">
+            <div><b id="row-count">1,219</b><span>rows of readings</span></div>
+            <div class="arrow" aria-hidden="true">&rarr;</div>
+            <div><b id="col-count">17</b><span>column summaries sent to the model</span></div>
+          </div>
+          <table class="profile" id="profile"><thead><tr><th>Column</th><th>Type</th><th>Range</th></tr></thead><tbody></tbody></table>
+        </div>
+      </article>
+
+      <article class="step" id="step-route">
+        <div class="step-text">
+          <p class="step-num">2</p>
+          <h3>It plans with a fixed set of sensor operations</h3>
+          <p>There are 24 operations in seven families. Before planning, a quick rule-based pass drops families the question clearly doesn't need, so the model chooses from fewer options.</p>
+          <p class="small muted">Families greyed out were set aside for the current question.</p>
+        </div>
+        <div class="step-figure card"><div id="palette" class="palette"></div></div>
+      </article>
+
+      <article class="step" id="step-plan">
+        <div class="step-text">
+          <p class="step-num">3</p>
+          <h3>Every answer comes with its plan</h3>
+          <p>The model's only output is a short list of steps. You can read each one, so you can tell whether it computed what you meant.</p>
+          <p class="small muted">If the data can't answer the question, the model says why instead of guessing. Try "How full was the bus?"</p>
+        </div>
+        <div class="step-figure card"><div id="plan" class="plan"></div></div>
+      </article>
+
+      <article class="step" id="step-check">
+        <div class="step-text">
+          <p class="step-num">4</p>
+          <h3>The plan is checked before it runs</h3>
+          <p>Each step must name real columns, use the right types and depend only on earlier steps. A plan that fails goes back to the model.</p>
+          <p>The check can't tell whether a plan means what you meant. A valid plan can still use the wrong column or threshold, which is why the plan is always shown.</p>
+          <button class="btn small" id="break-plan" aria-pressed="false">Break the plan</button>
+        </div>
+        <div class="step-figure card"><div id="check" class="check"></div></div>
+      </article>
+
+      <article class="step" id="step-run">
+        <div class="step-text">
+          <p class="step-num">5</p>
+          <h3>It runs on the full data</h3>
+          <p>The steps are fixed, tested operations, not code the model wrote. The same plan gives the same answer every time.</p>
+          <p class="small muted">The answer on the right was computed just now, in your browser, from the plan above.</p>
+        </div>
+        <div class="step-figure card"><div id="run" class="run"></div></div>
+      </article>
+    </section>
+
+    <section class="band" id="reuse" aria-labelledby="reuse-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="reuse-title">Similar questions reuse the plan</h2>
+          <p>Planning is the slow, costly step. Flash-Fusion stores plans that worked. When a new question matches one, a smaller model only fills in the values, such as which column or threshold, and the plan is checked again before it runs.</p>
+          <p class="small muted">Measured savings will be added once the re-runs are done.</p>
+        </div>
+        <div class="card quiz" id="quiz">
+          <p class="card-kicker">Guess first</p>
+          <p class="quiz-q">You already asked <i>"What is the maximum accel_variance observed in this dataset?"</i> Now someone asks:</p>
+          <p class="quiz-new">"What is the highest acceleration variance recorded on this route?"</p>
+          <p>Will the stored plan be reused?</p>
+          <div class="chips">
+            <button class="chip" data-guess="yes">Yes</button>
+            <button class="chip" data-guess="no">No</button>
+          </div>
+          <div id="quiz-answer" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Try it</h2>
+      <p class="section-lede">The questions above replay recorded runs. To ask your own, open the live demo, which calls a model for each question.</p>
+      <div class="try card">
+        <label for="try-q" class="card-kicker">Your question about the bus data</label>
+        <div class="try-row">
+          <input id="try-q" type="text" placeholder="For example: how many readings had variance above 1?" autocomplete="off">
+          <a class="btn" id="try-go" href="https://flash-fusion.vercel.app/">Ask in the live demo</a>
+        </div>
+        <p class="small muted">Live questions use the authors' model budget. The live demo is being rebuilt to match this page.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">Where it fits</h2>
+      <div class="uses">
+        <article class="card use">
+          <h3>Road quality from a bus</h3>
+          <p>Accelerometer and GPS readings from one city bus route.</p>
+          <ul><li>Where is the road roughest?</li><li>Is the north end rougher than the south?</li><li>How many stretches pass a roughness limit?</li></ul>
+        </article>
+        <article class="card use">
+          <h3>Heart rhythm review</h3>
+          <p>Two-lead ECG recordings from the MIT-BIH arrhythmia database.</p>
+          <ul><li>Which 10-second window has the most annotated beats?</li><li>How many samples sit above zero on lead MLII?</li></ul>
+          <p class="small muted">Recorded runs coming next.</p>
+        </article>
+        <article class="card use">
+          <h3>Activity research</h3>
+          <p>Phone accelerometer data from the WISDM study, labelled by activity.</p>
+          <ul><li>How many people have walking data?</li><li>What is the median acceleration while climbing stairs?</li></ul>
+          <p class="small muted">Recorded runs coming next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">What it doesn't do yet</h2>
+      <ul class="limits">
+        <li><b>A fixed set of operations.</b> Questions that need a step outside the 24 operations are rejected or handed to a general agent.</li>
+        <li><b>Stored tables, not live feeds.</b> The prototype queries recorded sensor data loaded as a table.</li>
+        <li><b>Checks structure, not meaning.</b> A plan that passes the check can still answer a slightly different question. Read the plan.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <div class="placeholder card">
+        <p><b>Being re-run.</b> Accuracy, time and cost against the baselines are being measured again with every run starting from an empty plan store and every method on the same model. They will appear here with the revised paper.</p>
+        <div class="ph-grid" aria-hidden="true"><div>Accuracy</div><div>Time per question</div><div>Cost per question</div></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="cite" aria-labelledby="cite-title">
+      <h2 id="cite-title">Cite</h2>
+      <pre class="bib" id="bibtex">@misc{patherya2026flashfusion,
+  title={Flash-Fusion: Fast, Expressive Queries over Sensor Streams with LLMs},
+  author={Kausar Patherya and Ashutosh Dhekne and Francisco Romero},
+  year={2026},
+  eprint={2511.11885},
+  archivePrefix={arXiv},
+  primaryClass={cs.DC},
+  url={https://arxiv.org/abs/2511.11885}
+}</pre>
+      <button class="btn small" id="copy-bib">Copy BibTeX</button>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p class="small muted">Page content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Recorded runs: <span id="recorded"></span>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
